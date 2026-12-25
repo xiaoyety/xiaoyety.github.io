@@ -1,0 +1,7 @@
+# 本机试听文件不得随播放器发布
+music/audio/
+*.mp3
+*.flac
+*.m4a
+*.ogg
+*.wav

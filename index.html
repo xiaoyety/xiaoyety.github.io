@@ -2,7 +2,7 @@
 <link rel="icon" href="./favicon.ico">
 <link rel="stylesheet" href="./css/index.css">
 <script defer src="./js/index.js"></script>
-<nav id="top"><strong><img src="./upload/HeadImg.webp" alt="">叶の主页</strong><a href="#play">兴趣</a><a href="#notes">笔记</a><a href="https://github.com/xiaoyety">GitHub ↗</a></nav>
+<nav id="top"><strong><img src="./upload/HeadImg.webp" alt="">叶の主页</strong><a href="#play">兴趣</a><a href="#notes">笔记</a><a href="/music">音乐</a><a href="https://github.com/xiaoyety">GitHub ↗</a></nav>
 <main><header><small>XIAOYETY / PERSONAL SITE</small><h1>你好，我是小叶。</h1><p>写点代码，搭个网站，偶尔也和朋友跑团。<br>这里收着我的技术笔记和游戏爱好。</p><a class="cta" href="#notes">翻翻笔记 ↓</a></header>
 <h2 id="play">游戏与兴趣</h2><section>
 <article><small>01 / STEAM</small><h3>我的游戏库</h3><p>想看看我最近在玩什么？来 Steam 串个门。</p><a href="https://steamcommunity.com/profiles/76561199521894226/">访问个人主页 ↗</a></article>
@@ -13,9 +13,4 @@
 <details open><summary>换了域名，站内链接怎么处理？</summary><p>旧首页把介绍页的地址写死在了链接里。一旦域名到期，点击就会离开当前网站。新版把介绍和笔记放在同一页，使用 #notes 这样的锚点跳转。如果以后再拆成两个文件，同目录下可以用 ./about.html。</p></details>
 <details><summary>网页能打开，为什么图片却不显示？</summary><p>先检查图片地址是否还指向旧域名，再对照文件夹名称和大小写。比如 HeadImg.webp 和 headimg.webp 在有些服务器上是两个文件。这一版把头像和横幅放在 upload 文件夹里，移动网站时要连同文件夹一起复制。</p></details>
 </main><footer>© 小叶 · xiaoyety<a href="#top">返回顶部 ↑</a></footer>
-<script type="text/javascript" src="https://myhkw.cn/player/js/jquery.min.js"></script>
-    <script type="text/javascript" id="myhk" src="https://myhkw.cn/api/player/170495493174" key="170495493174"
-        m="1"></script>
-</html>
-
-
+<script src="/music/dock.js"></script></html>

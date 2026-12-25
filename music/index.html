@@ -1,0 +1,71 @@
+<!doctype html><html lang="zh-CN"><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1">
+<base href="/music/"><title>叶の音乐 · 网站歌单</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(#18234855,#0d122ed9),url(banner.webp) center/cover fixed;color:white;font:14px/1.6 system-ui;min-height:100svh;display:grid;place-items:center}main{width:min(94vw,540px);padding:36px 0}a,button{color:inherit;font:inherit;text-decoration:none;cursor:pointer;background:none;border:none;padding:5px}button:hover,a:hover{color:#ec755b}header,footer,nav,div,section{display:flex;justify-content:space-between;align-items:center;gap:8px}header{margin-bottom:20px}header b{font-size:23px}article{border:1px solid #ffffff85;border-radius:24px;overflow:hidden;color:#17263f;background:linear-gradient(125deg,#ffdcebcf,#c0faefe0 55%,#e7d8ffe8);backdrop-filter:blur(25px);box-shadow:0 20px 60px #0b162c44}figure{margin:0;padding:6% 3% 3%;display:grid;grid-template-columns:30% 40% 30%;align-items:center;font-size:clamp(11px,3.1vw,14px)}aside{display:grid;gap:12px;min-width:0;padding:0 5px}aside:last-child{text-align:right}aside span,aside a,em{overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-style:normal}aside a{padding:0}#name{font-size:1.25em;font-weight:750}nav button{font-size:19px}#disc{position:relative;aspect-ratio:1;display:grid;place-items:center}#disc:before{content:'';position:absolute;inset:0;border:6px solid #172039;border-radius:50%;background:url(HeadImg.webp) center/cover;box-shadow:0 6px 22px #1b264655;animation:spin 20s linear infinite paused}#disc.on:before{animation-play-state:running}@keyframes spin{to{transform:rotate(360deg)}}#disc b{position:relative;display:grid;place-items:center;width:42%;aspect-ratio:1;border-radius:50%;background:#1b243c99;color:#ffb389;font-size:26px;border:1px solid #fff9}footer{padding:10px 14px;background:#ffffffa8}input{accent-color:#397b79;min-width:0;width:22%}#seek{flex:1}#status{display:block;margin:15px 4px;color:#c9e7f6}section{border-bottom:1px solid #ffffff22;padding:5px 0}section button{text-align:left;flex:1;min-width:0}em,small{display:block}small{font-size:12px;opacity:.78}section.active{color:#a2f9df}section a{font-size:12px}details{margin-top:15px}summary{cursor:pointer}form input{width:100%;padding:10px;border-radius:9px;border:0}form button{background:#b9f6e5;color:#132634;border-radius:10px;padding:6px 16px;margin-top:9px}.embed{background:transparent;display:block;min-height:0}.embed main{padding:0;width:100%}.embed header,.embed details{display:none}.embed article{border-radius:16px}.embed #status,.embed #list{background:#14213bef;margin:0;padding:6px 12px;font-size:12px}.embed #list{max-height:155px;overflow:auto}@media(prefers-reduced-motion:reduce){#disc:before{animation:none}}
+/* 嵌入模式按内容测量高度，列表展开时只允许列表内部滚动。 */
+html:has(.embed),body.embed{overflow:hidden;scrollbar-width:none}
+.embed main{display:flex;flex-direction:column}
+.embed #list{order:-1;max-height:var(--available,190px);padding:0 12px;
+ scrollbar-width:none;overscroll-behavior:contain;background:#162437f5}
+.embed #list::-webkit-scrollbar,body.embed::-webkit-scrollbar{display:none}
+.embed #list section{gap:6px}
+.embed #list section a{flex:none}
+.embed #status{position:absolute;overflow:hidden;white-space:nowrap;clip-path:inset(50%);height:1px;width:1px;padding:0}
+.embed article{border-radius:0 14px 14px 0;box-shadow:none}
+.embed figure{padding:4% 2% 2%;grid-template-columns:30% 40% 30%;font-size:clamp(11px,3.42vw,14px)}
+.embed aside{grid-template-columns:minmax(0,1fr);gap:8px}
+.embed aside:last-child{justify-items:end}
+.embed aside :is(span,a,button){max-width:100%;white-space:nowrap}
+.embed #clock{font-size:.96em;font-variant-numeric:tabular-nums}
+.embed #mode{padding:4px 0}
+.embed nav{width:100%;gap:0}
+.embed nav button{line-height:1;padding:7px 2px;font-size:17px}
+.embed #disc:before{border-width:4px}
+.embed footer{padding:6px 10px;gap:5px;font-size:13px}
+.embed footer button{white-space:nowrap;padding:5px 3px}
+
+#disc.external b{font-size:0}
+#disc.external b:after{content:'☷';font:600 26px system-ui;color:white}
+#disc:hover b{background:#152339e6;transform:scale(1.07)}
+#disc b{transition:transform .18s, background .18s}
+.embed #source{font-size:.96em;color:#174c53;font-weight:600}
+@media(max-width:330px){
+ .embed aside{padding:0 2px;gap:4px}
+ .embed figure{grid-template-columns:32% 36% 32%;font-size:11px}
+ .embed footer{padding:4px 6px}
+ .embed #clock{font-size:10px}
+}
+#disc::before{background-image:var(--art, url(HeadImg.webp)),url(HeadImg.webp)}
+#list section img{width:40px;height:40px;object-fit:cover;border-radius:8px}
+#list section.active img{outline:2px solid #a2f9df}
+#list .song-text{display:block;min-width:0}
+#list section small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#metadata{margin:16px 0 8px;padding:14px 16px;display:grid;grid-template-columns:60px minmax(0,1fr);gap:4px 10px;
+ background:#14213ba8;border:1px solid #ffffff20;border-radius:15px;font-size:13px}
+#metadata dt{color:#b7d8df}
+#metadata dd{margin:0;overflow-wrap:anywhere}
+#metadata:empty,.embed #metadata{display:none}
+#import{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:16px 0}
+#import button{padding:8px 14px;background:#c4f7e7;color:#163f40;border-radius:20px;font-weight:600}
+.embed #import{display:none}
+body:not(.embed) #shortImport{display:none}
+.embed footer #shortImport{font-size:19px;padding:0 2px}
+.embed footer{gap:3px}
+#metadata dd{user-select:text}
+aside{grid-template-columns:minmax(0,1fr)}
+</style>
+<body><main><header><b>叶の音乐</b><a href="https://music.163.com/playlist?id=9134618517" target="_blank" rel="noopener">网站歌单 ↗</a></header>
+<div id="import"><button id="pick">＋ 选择本地 MP3</button><small>只在当前页面播放，文件不会上传</small></div>
+<input id="files" type="file" accept=".mp3,audio/mpeg" multiple hidden>
+<article><figure><aside><span id="name"></span><span id="artist"></span><span id="album"></span><nav><button id="first" title="第一首">|◀</button><button id="prev" title="上一首">◀</button></nav></aside>
+<button id="disc" aria-label="播放或暂停"><b>▶</b></button>
+<aside><span id="clock"></span><button id="mode">↻ 列表循环</button><a target="_blank" rel="noopener" id="source">网易云 ↗</a><nav><button id="next" title="下一首">▶</button><button id="last" title="最后一首">▶|</button></nav></aside></figure>
+<footer><button id="menu">☷ 歌单</button><button id="shortImport" title="选择本地 MP3，不上传" aria-label="选择本地 MP3">＋</button><input type="range" id="seek" max="1000" value="0" aria-label="进度"><button id="mute">音量</button><input type="range" id="vol" value="65" aria-label="音量"></footer></article>
+<dl id="metadata" aria-label="当前歌曲信息"></dl>
+<span id="status" role="status"></span><div id="list" tabindex="0" aria-label="网站歌单" style="flex-direction:column;align-items:stretch;gap:0"></div>
+<details id="edit"><summary>试听自己的音频文件链接</summary><form><p>填写浏览器可直接播放的 HTTPS 音频地址。歌单分享链接只提供曲目列表。</p><input id="url" type="url" placeholder="https://…/song.mp3（仅本页有效）" required><button>试听</button></form></details></main>
+<script src="snapshot.js"></script><script src="links.js"></script><script src="id3.js"></script><script src="player.js"></script></body></html>
+
+
+
+
