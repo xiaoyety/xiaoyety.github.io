@@ -14,6 +14,16 @@ function decode(b) {
   return new TextDecoder(codec).decode(b.subarray(1,4097)).split('\0')
     .map(x=>x.trim()).filter(Boolean).join(' / ')
 }
+function embeddedLyrics(b) {
+  const encoding=['windows-1252','utf-16le','utf-16be','utf-8'][b[0]]
+  if(!encoding || b.length<6 || b.length>512000)return ''
+  const width=b[0]===1||b[0]===2?2:1
+  let pos=4
+  while(pos<b.length && (b[pos] || (width===2 && b[pos+1])))pos+=width
+  pos+=width
+  const bigEndian=b[0]===1 && (b[pos]===254 || (b[pos]!==255 && b[4]===254))
+  return new TextDecoder(bigEndian?'utf-16be':encoding).decode(b.subarray(pos)).replace(/\0/g,'').trim()
+}
 function picture(b) {
   const end=b.indexOf(0,1)
   if(end<2 || end>80)return
@@ -51,6 +61,9 @@ function parse(b) {
     if(fields[id]){
       const text=decode(value)
       if(text)tags[fields[id]]=text
+    }else if(id==='USLT'){
+      const text=embeddedLyrics(value)
+      if(text && (!tags.lrc || /\[\d+:\d+/.test(text)))tags.lrc=text
     }else if(id==='APIC'&&!cover?.front){
       const img=picture(value)
       if(img && (!cover||img.front))cover=img

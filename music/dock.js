@@ -1,6 +1,6 @@
 // 以脚本地址为基准，允许博客和播放器分别部署。
 (() => {
-  const url = new URL('index.html?embed', document.currentScript.src)
+  const url = new URL('/music?embed', document.currentScript.src)
   const dock = document.createElement('div')
   dock.id = 'xiaoye-dock'
   const root = dock.attachShadow({mode:'open'})
