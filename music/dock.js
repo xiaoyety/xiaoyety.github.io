@@ -1,6 +1,11 @@
 // 以脚本地址为基准，允许博客和播放器分别部署。
 (() => {
   const url = new URL('/music?embed', document.currentScript.src)
+  if (!document.body) {
+    document.addEventListener('DOMContentLoaded', mount, {once:true})
+  } else mount()
+  function mount(){
+  if (document.getElementById('xiaoye-dock')) return
   const dock = document.createElement('div')
   dock.id = 'xiaoye-dock'
   const root = dock.attachShadow({mode:'open'})
@@ -44,6 +49,7 @@
     open=value
     dock.toggleAttribute('open',open)
     frame.inert=!open
+    measure()
     button.setAttribute('aria-expanded',String(open))
     button.setAttribute('aria-label',open?'收起音乐播放器':'展开音乐播放器')
   }
@@ -62,7 +68,7 @@
   document.addEventListener('keydown',e=>{if(open&&e.key==='Escape')setOpen(false)})
   // 只接受本播放器报告的高度。歌单向上展开，面板和开关不移动。
   function measure(){
-    frame.contentWindow.postMessage({type:'leaf:space',height:innerHeight-36},'*')
+    frame.contentWindow.postMessage({type:'leaf:space',height:innerHeight-36,open},'*')
   }
   window.addEventListener('message',e=>{
     if(e.source!==frame.contentWindow||(url.protocol!=='file:'&&e.origin!==url.origin))return
@@ -76,5 +82,6 @@
   window.addEventListener('resize',measure)
   frame.src=url.href
   document.body.append(dock)
+  }
 })()
 

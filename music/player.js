@@ -116,7 +116,7 @@ audio.addEventListener('timeupdate',()=>{
  }
 })
 const cloud=$('cloud')
-let limit=480
+let limit=480, panelVisible=!embed
 function closeCloud(){
  if(cloud.hidden)return
  cloud.hidden=true
@@ -157,6 +157,9 @@ if(embed){
  window.addEventListener('message',e=>{
    if(e.source===parent&&e.data?.type==='leaf:space'&&Number.isFinite(e.data.height)){
      limit=e.data.height;resize()
+     const opening=!panelVisible && e.data.open===true
+     panelVisible=e.data.open===true
+     if(opening && live && !audio.src && cloud.hidden){restorePosition();warmCurrent()}
    }
  })
  document.addEventListener('keydown',e=>{
@@ -239,15 +242,33 @@ function draw(){
  const extra=tracks.filter(t=>t.previewOnly).length
  tell((live?'已同步':'歌单快照')+' · '+(tracks.length-extra)+' 首'+(extra?' + 本机 '+extra+' 首':'')+' · '+tracks.filter(sourceFor).length+' 首可直接播放')
 }
+// 只为独立页面当前曲目预热，收起的首页播放器不额外请求音频。
+let warming=false
+function warmCurrent(){
+ if(!panelVisible || !current.stream || sourceFor(current)!==current.stream ||
+    !audio.paused || !cloud.hidden || document.hidden || navigator.connection?.saveData)return
+ warming=true
+ audio.preload='auto'
+ if(!audio.src)audio.src=current.stream
+}
 function choose(t,start){
+ warming=false
  closeCloud()
+ pendingPlay=null
  audio.pause();audio.removeAttribute('src');audio.load();current=t;$('url').value='';draw()
  if(start)play()
+ else warmCurrent()
 }
 const failedSources=new Set()
 audio.addEventListener('playing',()=>failedSources.clear())
 audio.addEventListener('error',()=>{
  if(!audio.src || !audio.error || !cloud.hidden)return
+ if(warming && audio.paused){
+   warming=false
+   audio.removeAttribute('src')
+   audio.load()
+   return
+ }
  failedSources.add(audio.src)
  const index=tracks.indexOf(current)
  const ordered=tracks.slice(index+1).concat(tracks.slice(0,index))
@@ -256,7 +277,13 @@ audio.addEventListener('error',()=>{
  else tell('没有可继续播放的音源，请检查文件或链接。')
 })
 function play(){
+ warming=false
  let url=sourceFor(current)
+ if(!url && !live && syncing){
+   pendingPlay=current.id
+   tell('正在加载歌单…')
+   return
+ }
  if(!url)return openCloud(current.id)
  closeCloud()
  if(audio.src!==new URL(url,location.href).href)audio.src=url
@@ -287,8 +314,8 @@ document.querySelector('form').onsubmit=e=>{
  if(u.protocol!=='https:'||u.username||u.password)return tell('请使用不含账号密码的 HTTPS 地址。')
  links[current.id]=u.href;draw();play()
 }
+let syncing=false,pendingPlay=null
 draw()
-let syncing=false
 async function sync(){
  if(syncing)return
  syncing=true
@@ -298,6 +325,10 @@ async function sync(){
    if(!response.ok || !Array.isArray(data))throw Error()
    if(response.headers.get('X-Playlist-Source')==='snapshot' && live){
      tell('同步暂不可用，保留上次歌单。')
+     return
+   }
+   if(live && response.headers.get('X-Catalog-Status')==='unavailable'){
+     tell('曲库暂不可用，保留上次歌单。')
      return
    }
    catalogue=data.map(withCover)
@@ -326,10 +357,11 @@ async function sync(){
    live=response.headers.get('X-Playlist-Source')!=='snapshot'
    if(!next || (audio.src && sourceFor(next)!==sourceFor(current)))choose(next||tracks[0],false)
    else{current=next;draw()}
-   if(initial)restorePosition()
+   if(initial && panelVisible){restorePosition();warmCurrent()}
+   if(pendingPlay===current.id && sourceFor(current) && panelVisible && cloud.hidden)play()
    if(response.headers.get('X-Catalog-Status')==='unavailable')tell('曲库暂不可用，已保留网站歌单。')
  }catch{tell('同步暂不可用，保留上次歌单。')}
- finally{syncing=false}
+ finally{syncing=false;pendingPlay=null}
 }
 document.addEventListener('visibilitychange',()=>{
  if(!document.hidden && location.protocol!=='file:')sync()

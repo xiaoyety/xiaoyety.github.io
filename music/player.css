@@ -11,9 +11,20 @@ button,a { border:0; background:none; padding:4px 0; text-decoration:none; trans
 button:hover,a:hover { color:var(--peach) }
 button:active { transform:scale(.94) }
 header,.bar,footer,nav,section,form { display:flex; align-items:center; justify-content:space-between; gap:10px }
-header { margin:0 4px 18px }
+header { margin:0 4px 18px; display:grid; grid-template-columns:1fr auto 1fr; gap:6px; white-space:nowrap }
+.home-link { display:inline-flex; align-items:center; gap:6px; justify-self:start; min-height:44px; text-shadow:0 1px 6px #07152d }
+.home-link svg { transition:transform .2s ease }
+.home-link:hover svg { transform:translateX(-3px) }
+.home-link:focus-visible { outline:2px solid var(--mint); outline-offset:3px; border-radius:6px }
+#pick { justify-self:end }
 header b { font-size:25px; letter-spacing:2px }
 #pick { padding:6px 14px; border:1px solid #ffffff55; border-radius:22px }
+@media(max-width:420px){
+  header {font-size:12px}
+  header b {font-size:clamp(16px,5vw,21px);letter-spacing:1px}
+  #pick {padding:7px 6px}
+  .home-link {gap:3px}
+}
 article,#list {
   border:1px solid #ffffff42; border-radius:24px; overflow:hidden;
   background:radial-gradient(ellipse at 96% 0%,color-mix(in srgb,var(--tint) 65%,transparent),transparent 65%),

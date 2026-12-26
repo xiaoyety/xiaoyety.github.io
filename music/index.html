@@ -5,11 +5,15 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <base href="/music/">
   <title>叶の音乐 · 网站歌单</title>
+  <link rel="preload" href="/api/playlist" as="fetch" crossorigin="anonymous">
+  <link rel="preconnect" href="https://pub-440d32c93fa44dec939e1943aaf6f138.r2.dev">
   <link rel="stylesheet" href="player.css">
 </head>
 <body>
 <main>
-  <header><b>叶の音乐</b><button id="pick">＋ MP3 / LRC</button></header>
+  <header>
+    <a class="home-link" href="../"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg>返回主页</a>
+    <b>叶の音乐</b><button id="pick">＋ MP3 / LRC</button></header>
   <input id="files" type="file" accept=".mp3,.lrc,audio/mpeg" multiple hidden>
   <article>
     <div class="bar">
